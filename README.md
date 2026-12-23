@@ -17,7 +17,13 @@
 
 全身像的画布均为 512 × 1536 像素，脚底距上沿约 1472 像素。沈不疑略矮于孤影。换装时保持图层位置与缩放比例一致，即可对齐头顶和脚底。镜像场景可以把沈不疑放在左侧，孤影放在右侧，给孤影单独加擦除遮罩。三视图是独立静态素材。
 
-长款西装下摆按膝上处理。剧照中未完整展示的背面、衣摆和鞋型采用简化设计。风衣背面加了腰袢，长西装背面加了中缝开衩。
+## 大衣造型对照
+
+![沈不疑和孤影的浅色与深色长大衣按同一脚底基线对照](previews/coats.png)
+
+两件长大衣都放宽了肩背和下摆，衣摆接近脚踝。沈不疑的风衣采用宽翻领，袋口在肘部高度，手腕处保留袖袢。孤影的大衣保留肩袢，前襟露出马甲和领带。背面均有双扣腰袢和长褶。衣料细节按舞台画面简化。
+
+沿用原来的文件名 `shen-buyi-trench` 和 `guying-suit`，方便替换现有工程中的素材。[调整前的四套造型](https://github.com/giantpuppy/Musical-Warrior-of-might-video/blob/132b52808b0ad078395cac9de3f493b5c050b5e9/previews/turnarounds.png) 仍可查看。
 
 ## 人物与概念图标
 
@@ -43,7 +49,7 @@ npm install
 npm run build
 ```
 
-- `npm run build` 导出 24 张透明 PNG，检查尺寸、边界、头顶与脚底对齐及面部不透明度，并生成两张预览。预览字体为 Noto Serif CJK SC 和 Liberation Serif。
+- `npm run build` 导出 24 张透明 PNG，检查尺寸、边界、头顶与脚底对齐、衣摆高度及面部不透明度，并生成三张预览。预览字体为 Noto Serif CJK SC 和 Liberation Serif。
 - `npm run characters` 只导出第三版 PNG，跳过预览。
 - `npm run v2` 和 `npm run legacy` 分别重建[第二版四套造型](previews/wardrobe.png)与[第一版三种风格](previews/characters.png)，历史素材路径保持不变。
 

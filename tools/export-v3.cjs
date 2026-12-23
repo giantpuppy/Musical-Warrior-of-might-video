@@ -17,6 +17,7 @@ const costumes = [
 const views = [['front', '正面'], ['side', '侧面'], ['back', '背面']]
 const symbols = [['law', '法律'], ['social-rules', '社会规则'], ['language', '语言秩序'], ['mirror', '镜子']]
 const files = new Map()
+const hems = []
 
 async function png(id, width) {
   return sharp(files.get(id), { density: 72 * width / 256 })
@@ -46,6 +47,17 @@ async function exportAsset(id, svg, folder) {
   if (full) {
     assert.ok(Math.abs(top - (id.startsWith('shen-') ? 142 : 76)) <= 4, id + ' head height')
     assert.ok(Math.abs(bottom - 1471) <= 4, id + ' baseline')
+    if (id.startsWith('shen-buyi-trench-') || id.startsWith('guying-suit-')) {
+      // At ankle level the coat still spans over half the frame. The shoes do not.
+      let y = bottom
+      for (; y > top; --y) {
+        const row = a.subarray(y * w, (y + 1) * w)
+        if (row.lastIndexOf(255) - row.indexOf(255) >= w / 2) break
+      }
+      const gap = bottom - y
+      assert.ok(gap >= 66 && gap <= 112, id + ' hem out of range')
+      hems.push(gap)
+    }
   }
   if (folder !== 'symbols' && !id.endsWith('-back')) {
     const y = full ? top + 100 : 198
@@ -73,11 +85,15 @@ async function main() {
     await exportAsset(id, svg, 'symbols')
     await exportAsset(id + '-paper', svg.replaceAll(ink, paper), 'symbols')
   }
+  assert.equal(hems.length, 6)
+  assert.ok(Math.max(...hems) - Math.min(...hems) <= 12, 'Check coat lengths across views')
+  console.log('Coat hems above baseline (px): ' + hems.join(', '))
   console.log('Exported and validated ' + files.size + ' transparent PNGs.')
   if (!process.argv.includes('--assets-only')) {
     await fs.mkdir(preview, { recursive: true })
     await board()
     await iconBoard()
+    await coatBoard()
   }
 }
 
@@ -124,6 +140,21 @@ async function board() {
     }
   }
   await writeBoard(svg, layers, 'turnarounds')
+}
+async function coatBoard() {
+  let svg = header(1680, 1014, '大衣造型对照', '05')
+  const layers = []
+  for (const [j, [angle, label]] of views.entries()) {
+    const cx = 320 + j * 520
+    if (j) svg += rule(cx - 260, 193, cx - 260, 938, 1, 0.42)
+    for (const [k, key] of ['shen-buyi-trench', 'guying-suit'].entries()) {
+      const image = await png(key + '-' + angle, 240)
+      layers.push({ input: image, top: 182, left: cx + (k ? 0 : -240) })
+    }
+    svg += rule(cx - 234, 872, cx + 234, 872, 1.2)
+    svg += text(cx, 928, label, 28, red, 'middle', serif, 5)
+  }
+  await writeBoard(svg, layers, 'coats')
 }
 async function iconBoard() {
   let svg = header(1400, 930, '人物与概念图标', '04')

@@ -54,3 +54,16 @@ npm run build
 - `npm run v2` 和 `npm run legacy` 分别重建[第二版四套造型](previews/wardrobe.png)与[第一版三种风格](previews/characters.png)，历史素材路径保持不变。
 
 人物与图标由 AI 辅助起稿，经矢量化和尺寸校准制成。公开仓库只收录可复用图形与工具。剧照、录音、未发布脚本与剪辑工程可保存在本地的 `local/` 目录。
+
+## 人物定稿与历史备选
+
+在完整克隆的仓库根目录用 Python 3 运行 `python3 tools/pack-cast.py`，可在 `cast-pack/` 生成两个独立压缩包。脚本读取已有素材，包含旧大衣的版本需要本地保留 Git 历史。
+
+- 定稿包收录 V3.1 的 12 张全身像、4 枚人物头像、对应 SVG 和中文文件索引。人物换装与独立道具分开处理。
+- 备选包收录 V1 三种风格、V2 四套半侧身和 V3.0 的六张旧大衣视图。交手、持卷宗等姿势只作备选。
+
+## 后续动画图标
+
+新增概念图标优先从[新版枯白图标库](https://icons.kubai.design/zh/icons/?style=line&category=transport)选择 Kubai Line。可以切换分类，人物仍使用本项目的版画素材。大他者圆环的三处位置依次对应天平、人群与规则、对话。镜像段单独用镜子。统一用墨黑和纸白，印红留给当前强调点。
+
+按[官方导出说明](https://icons.kubai.design/zh/docs/guides/figma/)保留源文件版权声明。导出的 SVG 用作静态图形，在视频时间线上单独控制入场、停留与消失。仓库已有四枚概念图标仍作本地备选。

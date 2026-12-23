@@ -11,6 +11,13 @@ const versions = [
   ['c-geometry', 'C', '几何切面']
 ]
 const people = [['shen-buyi', '沈不疑'], ['guying', '孤影']]
+const wardrobeFolder = 'b-print-v2'
+const wardrobe = [
+  ['shen-buyi-qipao', '旗袍'],
+  ['shen-buyi-trench', '风衣'],
+  ['guying-suit', '西装'],
+  ['guying-waistcoat', '马甲']
+]
 const paper = '#f4f1e8', ink = '#191815', red = '#9b201b'
 
 async function render(source, w, h) {
@@ -29,14 +36,26 @@ async function exportFigure(folder, name, type) {
   assert.ok(data.some(alpha => alpha === 255), id + ' is empty')
   for (let x = 0; x < w; x++) assert.equal(data[x] | data[w * (h - 1) + x], 0, id + ' touches top or bottom')
   for (let y = 0; y < h; y++) assert.equal(data[w * y] | data[w * (y + 1) - 1], 0, id + ' touches side')
+  if (folder === wardrobeFolder) {
+    // The face must remain opaque when composited over dark stage footage.
+    const shen = name.startsWith('shen-buyi-')
+    const [cx, cy] = type === 'full'
+      ? (shen ? [140, 125] : [113, 103])
+      : (shen ? [142, 86] : [109, 100])
+    for (let y = cy * 2 - 10; y < cy * 2 + 10; y++) {
+      for (let x = cx * 2 - 10; x < cx * 2 + 10; x++) {
+        assert.equal(data[w * y + x], 255, id + ' has a gap in the face')
+      }
+    }
+  }
   const dir = path.join(root, 'assets', 'png', folder)
   await fs.mkdir(dir, { recursive: true })
   await fs.writeFile(path.join(dir, id + '.png'), file)
   return master
 }
 
-async function preview(figures) {
-  const width = 1380, height = 1020
+async function preview(figures, legacy) {
+  const width = 1380, height = legacy ? 1020 : 1152
   const layers = []
   const serif = 'Noto Serif CJK SC,Songti SC,SimSun,serif'
   const sans = 'Noto Sans CJK SC,Microsoft YaHei,sans-serif'
@@ -53,43 +72,63 @@ async function preview(figures) {
     <rect x="62" y="46" width="55" height="80" fill="${red}"/>`
   svg += label(89, 80, '雌', 32, serif, paper) + label(89, 115, '雄', 32, serif, paper)
   svg += label(144, 110, '沈不疑与孤影', 64, serif, ink, 'start', 700, 4)
-  svg += label(1318, 76, '人物图形研究', 25, serif, ink, 'end', 600, 4)
-  svg += label(1318, 111, 'WARRIOR OF MIGHT    /    FIG. 01', 17, roman, red, 'end', 700, 2)
+  svg += label(1318, 76, legacy ? '人物图形研究' : '民国版画 · 人物造型', 25, serif, ink, 'end', 600, 4)
+  svg += label(1318, 111, 'WARRIOR OF MIGHT    /    FIG. ' + (legacy ? '01' : '02'), 17, roman, red, 'end', 700, 2)
   svg += line(62, 151, 1318, 151, 4) + line(62, 158, 1318, 158)
-  for (const x of [480, 900]) svg += line(x, 183, x, 954, 1, 0.4)
-  for (const [i, [folder, letter, title]] of versions.entries()) {
-    const cx = 270 + 420 * i
-    svg += label(cx - 97, 222, letter, 43, roman, red)
-    svg += label(cx - 54, 219, title, 32, serif, ink, 'start', 700, 3)
-    svg += line(cx - 176, 791, cx + 176, 791, 1.2)
-    for (const [j, [name, cn]] of people.entries()) {
-      const x = cx + (j === 0 ? -84 : 84)
-      const { full, bust } = figures.get(folder + '/' + name)
-      layers.push({ input: await render(full, 192, 576), left: x - 96, top: 239 })
-      svg += label(x, 833, cn, 22, serif, ink, 'middle', 600, 3)
-      layers.push({ input: await render(bust, 64, 64), left: x - 32, top: 854 })
+  if (legacy) {
+    for (const x of [480, 900]) svg += line(x, 183, x, 954, 1, 0.4)
+    for (const [i, [folder, letter, title]] of versions.entries()) {
+      const cx = 270 + 420 * i
+      svg += label(cx - 97, 222, letter, 43, roman, red)
+      svg += label(cx - 54, 219, title, 32, serif, ink, 'start', 700, 3)
+      svg += line(cx - 176, 791, cx + 176, 791, 1.2)
+      for (const [j, [name, cn]] of people.entries()) {
+        const x = cx + (j === 0 ? -84 : 84)
+        const { full, bust } = figures.get(folder + '/' + name)
+        layers.push({ input: await render(full, 192, 576), left: x - 96, top: 239 })
+        svg += label(x, 833, cn, 22, serif, ink, 'middle', 600, 3)
+        layers.push({ input: await render(bust, 64, 64), left: x - 32, top: 854 })
+      }
+      svg += label(cx, 945, '64 × 64 px', 16, sans, red, 'middle', 400, 1)
     }
-    svg += label(cx, 945, '64 × 64 px', 16, sans, red, 'middle', 400, 1)
+  } else {
+    svg += line(690, 188, 690, 1088, 1, 0.5)
+    for (const [x, name] of [[376, '沈不疑'], [1004, '孤影']]) {
+      svg += label(x, 222, name, 34, serif, ink, 'middle', 700, 5)
+      svg += line(x - 243, 209, x - 100, 209, 1, 0.6)
+      svg += line(x + 100, 209, x + 243, 209, 1, 0.6)
+      svg += line(x - 270, 855, x + 270, 855, 1.5)
+    }
+    for (const [i, [key, outfit]] of wardrobe.entries()) {
+      const cx = [230, 522, 858, 1150][i]
+      const { full, bust } = figures.get(wardrobeFolder + '/' + key)
+      layers.push({ input: await render(full, 224, 672), left: cx - 112, top: 211 })
+      svg += label(cx, 905, outfit, 30, serif, red, 'middle', 700, 4)
+      layers.push({ input: await render(bust, 136, 136), left: cx - 97, top: 933 })
+      layers.push({ input: await render(bust, 64, 64), left: cx + 54, top: 999 })
+    }
   }
-  svg += line(62, 980, 1318, 980, 3) + line(62, 987, 1318, 987) + '</svg>'
+  svg += line(62, height - 40, 1318, height - 40, 3) + line(62, height - 33, 1318, height - 33) + '</svg>'
   const dest = path.join(root, 'previews')
   await fs.mkdir(dest, { recursive: true })
   await sharp(Buffer.from(svg)).composite(layers).removeAlpha()
     .png({ palette: true, colours: 96, dither: 0, compressionLevel: 9 })
-    .toFile(path.join(dest, 'characters.png'))
+    .toFile(path.join(dest, legacy ? 'characters.png' : 'wardrobe.png'))
 }
 
 async function main() {
+  const legacy = process.argv.includes('--legacy')
   const figures = new Map()
-  for (const [folder] of versions) {
-    for (const [name] of people) {
+  const groups = legacy ? versions.map(([folder]) => [folder, people]) : [[wardrobeFolder, wardrobe]]
+  for (const [folder, names] of groups) {
+    for (const [name] of names) {
       const full = await exportFigure(folder, name, 'full')
       const bust = await exportFigure(folder, name, 'bust')
       figures.set(folder + '/' + name, { full, bust })
     }
   }
   console.log('Exported and checked ' + figures.size * 2 + ' transparent PNGs.')
-  if (!process.argv.includes('--assets-only')) await preview(figures)
+  if (!process.argv.includes('--assets-only')) await preview(figures, legacy)
 }
 
 main().catch(err => { console.error(err); process.exitCode = 1 })

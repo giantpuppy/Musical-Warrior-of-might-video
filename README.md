@@ -1,39 +1,42 @@
 # 雌雄 · 讲解视频素材库
 
-本仓库保存音乐剧《雌雄》讲解视频中可跨镜头复用的图形和导出脚本。第一批为沈不疑与孤影的三组候选形象，含全身和头像，尚未定稿。
+沈不疑和孤影采用 B 版民国版画风格。四套造型均有独立的全身像与头像，人物面部留白，孤影自然垂手、双手空着。
 
-![沈不疑与孤影的三组全身剪影，下方为 64 像素头像测试](previews/characters.png)
+![沈不疑的旗袍和风衣、孤影的西装和马甲。下方展示同一头像在 136 和 64 像素下的效果。](previews/wardrobe.png)
 
-## 选取素材
+## 人物素材
 
-| 方向 | 视觉特征 | 剪映用透明 PNG | 可编辑 SVG |
+| 人物 | 造型 | 全身 PNG | 头像 PNG |
 | --- | --- | --- | --- |
-| A 极简剪影 | 发髻、斜襟和西装驳领，适合缩小放入圆环 | [A 组 PNG](assets/png/a-sign/) | [A 组 SVG](assets/characters/a-sign/) |
-| B 民国版画 | 旗袍竖纹、头发和卷宗刻线，适合全身对望 | [B 组 PNG](assets/png/b-print/) | [B 组 SVG](assets/characters/b-print/) |
-| C 几何切面 | 棱角与大块留白，适合分块遮罩 | [C 组 PNG](assets/png/c-geometry/) | [C 组 SVG](assets/characters/c-geometry/) |
+| 沈不疑 | 细竖纹旗袍、斜襟、低发髻 | [旗袍全身](assets/png/b-print-v2/shen-buyi-qipao-full.png) | [旗袍头像](assets/png/b-print-v2/shen-buyi-qipao-bust.png) |
+| 沈不疑 | 敞襟长风衣、立起的领子、内搭旗袍 | [风衣全身](assets/png/b-print-v2/shen-buyi-trench-full.png) | [风衣头像](assets/png/b-print-v2/shen-buyi-trench-bust.png) |
+| 孤影 | 自然偏分、额前落发、三件套西装 | [西装全身](assets/png/b-print-v2/guying-suit-full.png) | [西装头像](assets/png/b-print-v2/guying-suit-bust.png) |
+| 孤影 | 衬衫、领带、马甲、双臂黑色袖箍 | [马甲全身](assets/png/b-print-v2/guying-waistcoat-full.png) | [马甲头像](assets/png/b-print-v2/guying-waistcoat-bust.png) |
 
-[下载整个素材库](https://github.com/giantpuppy/Musical-Warrior-of-might-video/archive/refs/heads/main.zip) 后，解压并从 `assets/png` 选取单人图形。文件名中 `shen-buyi` 为沈不疑，`guying` 为孤影，`full` 为全身，`bust` 为头像。预览中的标题、标线与底色都在素材之外。
+[下载整个素材库](https://github.com/giantpuppy/Musical-Warrior-of-might-video/archive/refs/heads/main.zip) 后，从 [assets/png/b-print-v2](assets/png/b-print-v2/) 取用透明底 PNG。预览中的文字和标线均在素材之外。可编辑的 [SVG 源文件](assets/characters/b-print-v2/) 与 PNG 同名。
 
-沈不疑面向右，孤影面向左。孤影暂借用剧照中西装、领带和卷宗的造型。将两个全身图按相同比例分别放在左右两侧，保持图片中心等高，就能让两人相对而立。擦除镜像时可只给孤影这一层加遮罩。
+## 在剪映中使用
 
-## 构图与颜色
+沈不疑面向右，孤影面向左。将两张全身图按相同缩放比例分别放在画面左右，保持图片中心等高即可对齐脚底。换装时沿用原来的位置与缩放。制作镜中人消失的效果时，将两人分轨，只对孤影一层做擦除。
 
 | 素材 | SVG 画布 | PNG 像素 | 对齐参考 |
 | --- | --- | --- | --- |
 | 全身 | 256 × 768 | 512 × 1536 | 脚底约在距画布顶部 95.8% 处 |
 | 头像 | 256 × 256 | 512 × 512 | 胸像底边约在距画布顶部 92.2% 处 |
 
-预览沿用《雌雄》歌曲二选一的纸白 `#f4f1e8`、墨黑 `#191815` 和印红 `#9b201b`。人物采用单色矢量路径，所有留白都透明。深色舞台背景上可以将 SVG 根节点的 `fill` 改为纸白后再导出。
+人物采用墨黑 `#191815` 和纸白 `#f4f1e8`，预览用印红 `#9b201b` 标记服装。人物外部透明，面部与浅色衣料带有纸白填充，叠放在深色画面上仍能保留留白。修改 SVG 根节点的 `fill` 可以换墨色，修改 `id="paper"` 路径的 `fill` 可以换纸色。
 
 ## 重新导出
 
-直接使用透明 PNG 无需安装依赖。需要改色或修形时，编辑 `assets/characters` 下对应的 SVG。使用 Node.js 22.12 或更新版本，在仓库根目录运行以下命令。
+直接使用 PNG 无需安装依赖。要重新导出，可用 Node.js 22.12 或更新版本，在仓库根目录运行以下命令。
 
 ```sh
 npm install
-npm run characters
+npm run build
 ```
 
-脚本检查画布尺寸、图形是否为空和四边透明留白，并覆盖对应的 PNG。运行 `npm run build` 可同时更新 `previews/characters.png`。预览排版使用思源宋体风格的 Noto Serif CJK SC、Noto Sans CJK SC 和 Liberation Serif，缺少这些字体时排版可能略有变化。
+- `npm run build` 从新版 SVG 生成 8 张 PNG 和 [新版对照图](previews/wardrobe.png)。排版使用 Noto Serif CJK SC 与 Liberation Serif。
+- `npm run characters` 只导出新版人物 PNG。脚本检查画布、边缘透明度和面部区域的不透明度。
+- `npm run legacy` 重新导出早期三组造型和[旧版对照图](previews/characters.png)。这批文件保留了早期的卷宗和实心面部设计，供历史工程使用。
 
-人物图形由 AI 辅助起稿，经矢量化与尺寸校准制成。公开仓库仅收录复用素材与工具。剧照、舞台录音、未发布脚本和剪辑工程请放在本地的 `local/` 目录。
+人物图形由 AI 辅助起稿，经矢量化与尺寸校准制成。公开仓库只收录复用素材与工具。剧照、舞台录音、未发布脚本和剪辑工程可保存在本地的 `local/` 目录。

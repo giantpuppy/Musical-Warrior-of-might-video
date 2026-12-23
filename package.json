@@ -1,12 +1,15 @@
 {
   "name": "warrior-of-might-video",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "音乐剧《雌雄》讲解视频所用的人物图形与预览",
-  "engines": { "node": ">=22.12.0" },
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "build": "node tools/export-characters.cjs",
-    "characters": "node tools/export-characters.cjs --assets-only"
+    "characters": "node tools/export-characters.cjs --assets-only",
+    "legacy": "node tools/export-characters.cjs --legacy"
   },
   "dependencies": {
     "sharp": "0.35.6"

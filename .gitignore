@@ -1,0 +1,24 @@
+# 本地素材和剪辑工程
+/local/
+/footage/
+/renders/
+/.drafts/
+*.mp4
+*.mov
+*.wav
+*.m4a
+*.mp3
+*.srt
+*.aep
+*.prproj
+*.xlsx
+*.docx
+*.zip
+
+# 构建缓存与系统文件
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db
+.env
+.env.*

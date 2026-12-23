@@ -10,9 +10,11 @@
     "build": "node tools/export-v3.cjs",
     "characters": "node tools/export-v3.cjs --assets-only",
     "legacy": "node tools/export-characters.cjs --legacy",
-    "v2": "node tools/export-characters.cjs"
+    "v2": "node tools/export-characters.cjs",
+    "motion": "bash animation/big-other/build.sh"
   },
   "dependencies": {
-    "sharp": "0.35.6"
+    "sharp": "0.35.6",
+    "@napi-rs/canvas": "0.1.100"
   }
 }

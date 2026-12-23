@@ -1,42 +1,50 @@
 # 雌雄 · 讲解视频素材库
 
-沈不疑和孤影采用 B 版民国版画风格。四套造型均有独立的全身像与头像，人物面部留白，孤影自然垂手、双手空着。
+第三版延续民国版画风格。沈不疑和孤影均双手自然下垂，面部留白。四套服装各有正面、侧面、背面全身像，另配单独简化的人物图标。
 
-![沈不疑的旗袍和风衣、孤影的西装和马甲。下方展示同一头像在 136 和 64 像素下的效果。](previews/wardrobe.png)
+[下载整个素材库](https://github.com/giantpuppy/Musical-Warrior-of-might-video/archive/refs/heads/main.zip) 后，剪映用的第三版透明 PNG 在 [assets/png/b-print-v3](assets/png/b-print-v3/) 下。所有预览中的标题、标线与背景均在素材之外。
 
-## 人物素材
+## 人物三视图
 
-| 人物 | 造型 | 全身 PNG | 头像 PNG |
+![沈不疑的旗袍与风衣、孤影的长款西装与马甲，按正面、侧面和背面排列](previews/turnarounds.png)
+
+| 角色与造型 | 正面 PNG | 侧面 PNG | 背面 PNG | 人物图标 PNG |
+| --- | --- | --- | --- | --- |
+| 沈不疑 · 旗袍 | [正面](assets/png/b-print-v3/figures/shen-buyi-qipao-front.png) | [向右](assets/png/b-print-v3/figures/shen-buyi-qipao-side.png) | [背面](assets/png/b-print-v3/figures/shen-buyi-qipao-back.png) | [旗袍图标](assets/png/b-print-v3/portraits/shen-buyi-qipao-icon.png) |
+| 沈不疑 · 风衣 | [正面](assets/png/b-print-v3/figures/shen-buyi-trench-front.png) | [向右](assets/png/b-print-v3/figures/shen-buyi-trench-side.png) | [背面](assets/png/b-print-v3/figures/shen-buyi-trench-back.png) | [风衣图标](assets/png/b-print-v3/portraits/shen-buyi-trench-icon.png) |
+| 孤影 · 长款西装 | [正面](assets/png/b-print-v3/figures/guying-suit-front.png) | [向左](assets/png/b-print-v3/figures/guying-suit-side.png) | [背面](assets/png/b-print-v3/figures/guying-suit-back.png) | [西装图标](assets/png/b-print-v3/portraits/guying-suit-icon.png) |
+| 孤影 · 马甲 | [正面](assets/png/b-print-v3/figures/guying-waistcoat-front.png) | [向左](assets/png/b-print-v3/figures/guying-waistcoat-side.png) | [背面](assets/png/b-print-v3/figures/guying-waistcoat-back.png) | [马甲图标](assets/png/b-print-v3/portraits/guying-waistcoat-icon.png) |
+
+全身像的画布均为 512 × 1536 像素，脚底距上沿约 1472 像素。沈不疑略矮于孤影。换装时保持图层位置与缩放比例一致，即可对齐头顶和脚底。镜像场景可以把沈不疑放在左侧，孤影放在右侧，给孤影单独加擦除遮罩。三视图是独立静态素材。
+
+长款西装下摆按膝上处理。剧照中未完整展示的背面、衣摆和鞋型采用简化设计。风衣背面加了腰袢，长西装背面加了中缝开衩。
+
+## 人物与概念图标
+
+![四套服装的头像，附 64 像素与 32 像素预览，以及四枚概念图标的正色和反白效果](previews/icons.png)
+
+图标 PNG 均为 512 × 512 像素。人物图标保留了发型和领口，简化了细条纹。四枚概念图标各有两种颜色，适合浅色纸面和深色圆环。
+
+| 概念 | 图形 | 墨黑 | 纸白 |
 | --- | --- | --- | --- |
-| 沈不疑 | 细竖纹旗袍、斜襟、低发髻 | [旗袍全身](assets/png/b-print-v2/shen-buyi-qipao-full.png) | [旗袍头像](assets/png/b-print-v2/shen-buyi-qipao-bust.png) |
-| 沈不疑 | 敞襟长风衣、立起的领子、内搭旗袍 | [风衣全身](assets/png/b-print-v2/shen-buyi-trench-full.png) | [风衣头像](assets/png/b-print-v2/shen-buyi-trench-bust.png) |
-| 孤影 | 自然偏分、额前落发、三件套西装 | [西装全身](assets/png/b-print-v2/guying-suit-full.png) | [西装头像](assets/png/b-print-v2/guying-suit-bust.png) |
-| 孤影 | 衬衫、领带、马甲、双臂黑色袖箍 | [马甲全身](assets/png/b-print-v2/guying-waistcoat-full.png) | [马甲头像](assets/png/b-print-v2/guying-waistcoat-bust.png) |
+| 法律 | 天平 | [黑](assets/png/b-print-v3/symbols/law.png) | [白](assets/png/b-print-v3/symbols/law-paper.png) |
+| 社会规则 | 人群与对勾 | [黑](assets/png/b-print-v3/symbols/social-rules.png) | [白](assets/png/b-print-v3/symbols/social-rules-paper.png) |
+| 语言秩序 | 对话框 | [黑](assets/png/b-print-v3/symbols/language.png) | [白](assets/png/b-print-v3/symbols/language-paper.png) |
+| 镜像与幻想 | 立镜 | [黑](assets/png/b-print-v3/symbols/mirror.png) | [白](assets/png/b-print-v3/symbols/mirror-paper.png) |
 
-[下载整个素材库](https://github.com/giantpuppy/Musical-Warrior-of-might-video/archive/refs/heads/main.zip) 后，从 [assets/png/b-print-v2](assets/png/b-print-v2/) 取用透明底 PNG。预览中的文字和标线均在素材之外。可编辑的 [SVG 源文件](assets/characters/b-print-v2/) 与 PNG 同名。
+## 修改与导出
 
-## 在剪映中使用
+直接使用 PNG 无需安装依赖。[全身 SVG](assets/characters/b-print-v3/) 和 [图标 SVG](assets/icons/b-print-v3/) 为可编辑的矢量源文件。墨黑为 `#191815`，纸白为 `#f4f1e8`，印红为 `#9b201b`。人物的脸和浅色衣料有纸白底色。
 
-沈不疑面向右，孤影面向左。将两张全身图按相同缩放比例分别放在画面左右，保持图片中心等高即可对齐脚底。换装时沿用原来的位置与缩放。制作镜中人消失的效果时，将两人分轨，只对孤影一层做擦除。
-
-| 素材 | SVG 画布 | PNG 像素 | 对齐参考 |
-| --- | --- | --- | --- |
-| 全身 | 256 × 768 | 512 × 1536 | 脚底约在距画布顶部 95.8% 处 |
-| 头像 | 256 × 256 | 512 × 512 | 胸像底边约在距画布顶部 92.2% 处 |
-
-人物采用墨黑 `#191815` 和纸白 `#f4f1e8`，预览用印红 `#9b201b` 标记服装。人物外部透明，面部与浅色衣料带有纸白填充，叠放在深色画面上仍能保留留白。修改 SVG 根节点的 `fill` 可以换墨色，修改 `id="paper"` 路径的 `fill` 可以换纸色。
-
-## 重新导出
-
-直接使用 PNG 无需安装依赖。要重新导出，可用 Node.js 22.12 或更新版本，在仓库根目录运行以下命令。
+需要修改源文件时，使用 Node.js 22.12 或更新版本，在仓库根目录运行以下命令。
 
 ```sh
 npm install
 npm run build
 ```
 
-- `npm run build` 从新版 SVG 生成 8 张 PNG 和 [新版对照图](previews/wardrobe.png)。排版使用 Noto Serif CJK SC 与 Liberation Serif。
-- `npm run characters` 只导出新版人物 PNG。脚本检查画布、边缘透明度和面部区域的不透明度。
-- `npm run legacy` 重新导出早期三组造型和[旧版对照图](previews/characters.png)。这批文件保留了早期的卷宗和实心面部设计，供历史工程使用。
+- `npm run build` 导出 24 张透明 PNG，检查尺寸、边界、头顶与脚底对齐及面部不透明度，并生成两张预览。预览字体为 Noto Serif CJK SC 和 Liberation Serif。
+- `npm run characters` 只导出第三版 PNG，跳过预览。
+- `npm run v2` 和 `npm run legacy` 分别重建[第二版四套造型](previews/wardrobe.png)与[第一版三种风格](previews/characters.png)，历史素材路径保持不变。
 
-人物图形由 AI 辅助起稿，经矢量化与尺寸校准制成。公开仓库只收录复用素材与工具。剧照、舞台录音、未发布脚本和剪辑工程可保存在本地的 `local/` 目录。
+人物与图标由 AI 辅助起稿，经矢量化和尺寸校准制成。公开仓库只收录可复用图形与工具。剧照、录音、未发布脚本与剪辑工程可保存在本地的 `local/` 目录。
